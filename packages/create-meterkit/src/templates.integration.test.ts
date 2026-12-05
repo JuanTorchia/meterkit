@@ -17,6 +17,25 @@ const surfaces = {
 } as const;
 
 describe("versioned templates", () => {
+  for (const surface of ["express", "hono", "mcp"] as const) {
+    it(`approves the esbuild install script for ${surface}`, async () => {
+      const cwd = await mkdtemp(
+        join(tmpdir(), `meterkit-pnpm-policy-${surface}-`),
+      );
+      const targetDirectory = join(cwd, "generated");
+      const plan = await createInitializerPlan({
+        surface,
+        packageManager: "pnpm",
+        targetDirectory,
+      });
+      await writeInitializerPlan(plan);
+
+      await expect(
+        readFile(join(targetDirectory, "pnpm-workspace.yaml"), "utf8"),
+      ).resolves.toContain("allowBuilds:\n  esbuild: true\n");
+    });
+  }
+
   for (const surface of ["express", "next-route", "hono", "mcp"] as const) {
     it(`generates a secretless ${surface} project`, async () => {
       const cwd = await mkdtemp(join(tmpdir(), `meterkit-${surface}-`));

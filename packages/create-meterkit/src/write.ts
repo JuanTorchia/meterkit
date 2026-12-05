@@ -122,6 +122,13 @@ export async function writeInitializerPlan(
         mode: 0o600,
       });
     }
+    if (plan.packageManager === "pnpm" && plan.surface !== "next-route") {
+      await writeFile(
+        join(staging, "pnpm-workspace.yaml"),
+        "allowBuilds:\n  esbuild: true\n",
+        { flag: "wx", mode: 0o600 },
+      );
+    }
     if (plan.recipient) {
       const examplePath = join(staging, ".env.example");
       const environment = (await readFile(examplePath, "utf8")).replace(
