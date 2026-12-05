@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 import { execFileSync, spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "node:net";
 import { registrySmokeReportSchema } from "../packages/core/dist/index.js";
 import { decideRegistryPromotion } from "./registry-promotion.mjs";
+import {
+  cleanupTemporaryDirectory,
+  parseJsonObjectOutput,
+} from "./registry-smoke-harness.mjs";
 
 const version = process.env.METERKIT_REGISTRY_VERSION;
 if (!version || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version))
@@ -62,7 +66,7 @@ async function exercise(project, manager, surface) {
         : ["check:unpaid"],
       project,
     );
-    if (!JSON.parse(output).accepts?.length)
+    if (!parseJsonObjectOutput(output).accepts?.length)
       throw new Error("MCP_CHALLENGE_INVALID");
     return { status: "passed", protocol: "mcp-stdio-experimental" };
   }
@@ -104,7 +108,7 @@ async function exercise(project, manager, surface) {
 }
 
 try {
-  const metadata = JSON.parse(
+  const metadata = parseJsonObjectOutput(
     run("npm", [
       "view",
       `create-meterkit@${version}`,
@@ -173,5 +177,5 @@ try {
   });
   process.stdout.write(`${JSON.stringify(report)}\n`);
 } finally {
-  rmSync(temporary, { recursive: true, force: true });
+  cleanupTemporaryDirectory(temporary);
 }
