@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-05
+
+- Upgrade generated Next.js applications to 16.4.5.
+- Upgrade generated Hono applications to Hono 4.13.16 and `@hono/node-server` 2.1.6.
+- Pin patched transitive `cross-spawn` and `ws` releases in the production graph.
+
 ## [0.3.0] - 2026-08-17
 
 - Add the public `@usemeterkit/cli` check, verify, doctor and bounded devnet pay flow.
