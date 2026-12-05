@@ -154,7 +154,7 @@ jobs:
           artifact-name: meterkit-source-${{ steps.source.outputs.sha }}.spdx.json
 
       - name: Stage approved public packages through OIDC
-        if: (github.event_name == 'release' && github.event.release.prerelease == false) || inputs.stage_release_tag != ''
+        if: (github.event_name == 'release' && github.event.release.prerelease == false) || (inputs.stage_release_tag != '' && inputs.dry_run == false)
         run: |
           for artifact in artifacts/npm/*.tgz; do
             package_json="$(tar -xOf "$artifact" package/package.json)"
