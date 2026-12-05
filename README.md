@@ -14,10 +14,12 @@ Project status: technical devnet beta maintained by
 integrations: **0**. Automated registry checks, npm downloads, repository
 traffic and maintainer runs are reported separately and never counted as users.
 
-Security patch 0.3.1 publishes `@usemeterkit/core`, `@usemeterkit/database`,
+Security patch 0.3.2 publishes `@usemeterkit/core`, `@usemeterkit/database`,
 `@usemeterkit/sdk`, `@usemeterkit/cli` and `create-meterkit` together with npm
-provenance. Until the v0.3.1 registry gate passes, continue using v0.3.0 and do
-not infer that the patched artifacts exist.
+provenance. Until the v0.3.2 registry gate passes, continue using v0.3.0 and do
+not infer that the aligned patched artifacts exist. `create-meterkit@0.3.1`
+was published alone during a partial staging run and is not an atomic MeterKit
+release.
 
 MeterKit lets an API or MCP provider set a USDC price, add TypeScript middleware
 and receive payments directly from the client through x402. MeterKit does not
@@ -45,7 +47,7 @@ USDC budget for paid APIs and MCP tools over standard HTTP.
 Generate a new Express, Next.js, Hono or MCP integration from npm:
 
 ```bash
-npm create meterkit@0.3.1 -- meterkit-app --surface express --package-manager npm --recipient <DEVNET_PUBLIC_WALLET> --yes
+npm create meterkit@0.3.2 -- meterkit-app --surface express --package-manager npm --recipient <DEVNET_PUBLIC_WALLET> --yes
 cd meterkit-app
 npm run dev
 ```

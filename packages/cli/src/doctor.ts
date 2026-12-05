@@ -380,7 +380,7 @@ export async function doctorProject(options: {
   return diagnosticReportSchema.parse({
     schemaVersion: 1,
     generatedAt: new Date().toISOString(),
-    toolVersion: "0.3.1",
+    toolVersion: "0.3.2",
     findings,
   });
 }
