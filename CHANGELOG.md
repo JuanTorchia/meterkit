@@ -2,8 +2,17 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-05
+
+- Restore one aligned release candidate for all five public packages after
+  `create-meterkit@0.3.1` was published alone during a partial staging run.
+- Carry the 0.3.1 Next.js, Hono, `@hono/node-server`, `cross-spawn` and `ws`
+  security updates forward without additional runtime changes.
+
 ## [0.3.1] - 2026-12-05
 
+- Publication was incomplete: only `create-meterkit@0.3.1` reached npm; the
+  four `@usemeterkit/*` packages remained at 0.3.0.
 - Upgrade generated Next.js applications to 16.4.5.
 - Upgrade generated Hono applications to Hono 4.13.16 and `@hono/node-server` 2.1.6.
 - Pin patched transitive `cross-spawn` and `ws` releases in the production graph.
