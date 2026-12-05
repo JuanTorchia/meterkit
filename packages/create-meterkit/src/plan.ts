@@ -9,7 +9,7 @@ import {
   type InitializerPlan,
 } from "@usemeterkit/core";
 
-const VERSION = "0.3.2";
+const VERSION = "0.3.3";
 const TEMPLATE_ROOT = fileURLToPath(new URL("../templates", import.meta.url));
 
 export interface InitializerOptions {
@@ -98,8 +98,8 @@ export async function createInitializerPlan(
       ...(options.recipient ? { recipient: options.recipient } : {}),
       files,
       dependencies: {
-        "@usemeterkit/sdk": "0.3.2",
-        "@usemeterkit/database": "0.3.2",
+        "@usemeterkit/sdk": "0.3.3",
+        "@usemeterkit/database": "0.3.3",
       },
       environmentKeys: [
         "MERCHANT_WALLET",

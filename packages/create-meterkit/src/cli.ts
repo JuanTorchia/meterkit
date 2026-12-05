@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { createInitializerPlan } from "./plan.js";
 import { installGeneratedProject, writeInitializerPlan } from "./write.js";
 
-export const CREATE_METERKIT_VERSION = "0.3.2";
+export const CREATE_METERKIT_VERSION = "0.3.3";
 
 interface CliArguments {
   directory: string;

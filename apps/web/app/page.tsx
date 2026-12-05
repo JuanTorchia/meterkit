@@ -69,7 +69,7 @@ const copy = {
     sdkBody:
       "MeterKit is middleware, not a custody layer. Your API, your wallet, your customer relationship. Two published packages and one line around the handler.",
     releaseNote:
-      "The 0.3.2 security patch updates the generated Next.js and Hono applications. It becomes recommended only after exact registry smoke passes; the site never treats a source build as a published release.",
+      "The 0.3.3 security patch updates the generated Next.js and Hono applications. It becomes recommended only after exact registry smoke passes; the site never treats a source build as a published release.",
     openWorkspace: "Open provider workspace",
     footer: "USDC commerce infrastructure for APIs and agents.",
   },
@@ -133,7 +133,7 @@ const copy = {
     sdkBody:
       "MeterKit es middleware, no una capa de custodia. Tu API, tu wallet, tu relación con el cliente. Dos paquetes publicados y una línea alrededor del handler.",
     releaseNote:
-      "El parche de seguridad 0.3.2 actualiza las aplicaciones Next.js y Hono generadas. Sólo se recomienda después del smoke exacto contra el registry; un build local nunca cuenta como release publicada.",
+      "El parche de seguridad 0.3.3 actualiza las aplicaciones Next.js y Hono generadas. Sólo se recomienda después del smoke exacto contra el registry; un build local nunca cuenta como release publicada.",
     openWorkspace: "Abrir workspace del proveedor",
     footer: "Infraestructura comercial en USDC para APIs y agentes.",
   },
@@ -197,7 +197,7 @@ const copy = {
     sdkBody:
       "MeterKit é middleware, não uma camada de custódia. Sua API, sua carteira, sua relação com o cliente. Dois pacotes publicados e uma linha ao redor do handler.",
     releaseNote:
-      "O patch de segurança 0.3.2 atualiza os aplicativos Next.js e Hono gerados. Só será recomendado após o smoke exato no registry; um build local nunca conta como release publicada.",
+      "O patch de segurança 0.3.3 atualiza os aplicativos Next.js e Hono gerados. Só será recomendado após o smoke exato no registry; um build local nunca conta como release publicada.",
     openWorkspace: "Abrir workspace do provedor",
     footer: "Infraestrutura comercial em USDC para APIs e agentes.",
   },

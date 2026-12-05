@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-05
+
+- Restore one aligned release candidate for all five public packages after
+  `create-meterkit@0.3.2` generated pnpm projects that could not run esbuild's
+  required install script.
+- Allow esbuild builds in generated pnpm Express, Hono and MCP projects through
+  a narrowly scoped `allowBuilds` policy (PR #151, merge `d65e808`).
+
 ## [0.3.2] - 2026-12-05
 
 - Restore one aligned release candidate for all five public packages after
