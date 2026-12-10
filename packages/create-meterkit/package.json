@@ -1,6 +1,6 @@
 {
   "name": "create-meterkit",
-  "version": "0.3.0",
+  "version": "0.3.3",
   "description": "Safe devnet-first project initializer for MeterKit API and MCP payments",
   "license": "Apache-2.0",
   "engines": {
@@ -47,7 +47,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "typescript": "^5.9.2",
     "vitest": "^4.1.12"
   }

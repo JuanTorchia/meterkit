@@ -13,6 +13,10 @@ on:
         description: Exact already-published version to verify from npm
         type: string
         required: false
+      stage_release_tag:
+        description: Exact release tag whose unpublished packages should be staged
+        type: string
+        required: false
 
 permissions:
   actions: read
@@ -43,7 +47,18 @@ jobs:
           --health-retries 10
     steps:
       - name: Check out repository
+        if: inputs.stage_release_tag == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out recovery release tag
+        if: github.event_name == 'workflow_dispatch' && inputs.stage_release_tag != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.stage_release_tag }}
+
+      - name: Resolve release source commit
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Install pnpm
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
@@ -73,32 +88,34 @@ jobs:
       - name: Require successful CI for this exact commit
         env:
           GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
         run: |
-          conclusion="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs" --jq '[.check_runs[] | select(.name == "verify") | .conclusion] | last')"
+          conclusion="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SOURCE_SHA}/check-runs" --jq '[.check_runs[] | select(.name == "verify") | .conclusion] | last')"
           test "$conclusion" = "success"
 
       - name: Download exact-commit dependency evidence
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.stage_release_tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.stage_release_tag }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
         run: |
-          asset="dependency-evidence-${GITHUB_SHA}.json"
+          asset="dependency-evidence-${SOURCE_SHA}.json"
           gh release download "$RELEASE_TAG" --pattern "$asset" --dir "$RUNNER_TEMP"
           mv "$RUNNER_TEMP/$asset" "$RUNNER_TEMP/meterkit-dependency-evidence.json"
 
       - name: Require complete dependency evidence
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.stage_release_tag != ''
         run: node scripts/dependency-risk/release-check.mjs "$RUNNER_TEMP/meterkit-dependency-evidence.json"
 
       - name: Verify release version
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.stage_release_tag != ''
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.stage_release_tag }}
         run: node scripts/verify-release-version.mjs "$RELEASE_TAG"
 
       - name: Require clean release source
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.stage_release_tag != ''
         run: test -z "$(git status --porcelain)"
 
       - name: Verify packages
@@ -108,9 +125,9 @@ jobs:
         run: node scripts/verify-self-service-claims.mjs
 
       - name: Generate exact-tag release manifest
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.stage_release_tag != ''
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.stage_release_tag }}
           DEPENDENCY_EVIDENCE_PATH: ${{ runner.temp }}/meterkit-dependency-evidence.json
         # release:verify generates tracked benchmark/evidence outputs. Source
         # cleanliness is enforced immediately before that command.
@@ -118,7 +135,7 @@ jobs:
 
       - name: Verify professional evidence for this revision
         env:
-          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.stage_release_tag }}
         run: pnpm world-class:evidence
 
       - name: Pack the exact approved artifacts
@@ -131,15 +148,33 @@ jobs:
           pnpm --filter create-meterkit pack --pack-destination "$GITHUB_WORKSPACE/artifacts/npm"
 
       - name: Generate package SBOM
-        uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .
-          artifact-name: meterkit-source-${{ github.sha }}.spdx.json
+          artifact-name: meterkit-source-${{ steps.source.outputs.sha }}.spdx.json
 
       - name: Stage approved public packages through OIDC
-        if: github.event_name == 'release' && github.event.release.prerelease == false
+        if: (github.event_name == 'release' && github.event.release.prerelease == false) || (inputs.stage_release_tag != '' && inputs.dry_run == false)
         run: |
           for artifact in artifacts/npm/*.tgz; do
+            package_json="$(tar -xOf "$artifact" package/package.json)"
+            package_name="$(printf '%s\n' "$package_json" | jq -r .name)"
+            package_version="$(printf '%s\n' "$package_json" | jq -r .version)"
+            local_shasum="$(sha1sum "$artifact" | cut -d ' ' -f 1)"
+            view_output="$(npm view "${package_name}@${package_version}" dist.shasum --json 2>&1)" && view_status=0 || view_status=$?
+            if [ "$view_status" -eq 0 ]; then
+              registry_shasum="$(printf '%s\n' "$view_output" | jq -r .)"
+              if [ "$registry_shasum" != "$local_shasum" ]; then
+                echo "Published ${package_name}@${package_version} shasum does not match the approved artifact" >&2
+                exit 1
+              fi
+              echo "Skipping matching published package ${package_name}@${package_version}"
+              continue
+            fi
+            if ! printf '%s\n' "$view_output" | grep -q 'E404'; then
+              printf '%s\n' "$view_output" >&2
+              exit "$view_status"
+            fi
             npm stage publish "$artifact" --access public
           done
 
@@ -188,7 +223,7 @@ jobs:
           node-version: 22
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @usemeterkit/core build
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: registry-smoke-${{ inputs.registry_version }}-*
           path: registry-smoke-results

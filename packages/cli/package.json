@@ -1,6 +1,6 @@
 {
   "name": "@usemeterkit/cli",
-  "version": "0.3.0",
+  "version": "0.3.3",
   "description": "Self-service check, diagnosis, verification, and devnet payment CLI for MeterKit",
   "license": "Apache-2.0",
   "engines": {
@@ -50,7 +50,7 @@
     "prepack": "pnpm build"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "typescript": "^5.9.2",
     "vitest": "^4.1.12"
   }
