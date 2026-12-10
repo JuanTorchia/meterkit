@@ -25,9 +25,7 @@ test("bilingual docs are searchable, keyboard reachable and recoverable", async 
   await expect(
     page.getByRole("heading", { name: "Comenzar con MeterKit" }).first(),
   ).toBeVisible();
-  await page
-    .getByLabel("Buscar documentación")
-    .fill("consulta inexistente xyz");
+  await page.getByLabel("Buscar documentación").fill("qwxzyv jkpqrt");
   await expect(page.getByText(/Sin resultados/)).toBeVisible();
   expect(consoleErrors).toEqual([]);
 });
