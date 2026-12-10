@@ -53,7 +53,7 @@
     "@x402/core": "2.22.0",
     "@x402/express": "2.22.0",
     "@x402/svm": "2.22.0",
-    "express": "^5.1.0",
+    "express": "^5.3.0",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
