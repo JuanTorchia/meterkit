@@ -148,7 +148,7 @@ jobs:
           pnpm --filter create-meterkit pack --pack-destination "$GITHUB_WORKSPACE/artifacts/npm"
 
       - name: Generate package SBOM
-        uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .
           artifact-name: meterkit-source-${{ steps.source.outputs.sha }}.spdx.json
