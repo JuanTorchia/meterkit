@@ -9,7 +9,7 @@ Generated contract: `pnpm compatibility:verify`.
 | MCP SDK               | official `@x402/mcp` plus MeterKit settlement validator           | Maintained Scout example                              |
 | Hono 4                | official `@x402/hono` candidate plus canonical MeterKit contracts | Experimental; not maintained until full parity passes |
 
-The current matrix is devnet-only, Node 22+, x402 2.21.0 and Solana Kit 5.5.1.
+The current matrix is devnet-only, Node 22+, x402 2.33.0 and Solana Kit 8.6.0.
 Compatibility means challenge and settlement contracts are maintained; it does
 not imply mainnet readiness. CI regenerates the JSON report and fails when a
 maintained example no longer builds.

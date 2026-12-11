@@ -22,8 +22,8 @@ menos una vez por mes o cuando una dependencia soportada anuncie fin de vida.
 
 | Área                      | Selección fijada                   | Motivo                                                         |
 | ------------------------- | ---------------------------------- | -------------------------------------------------------------- |
-| x402                      | `@x402/*` 2.22.0                   | Candidato coordinado en cuatro superficies; Apache-2.0         |
-| Solana para x402          | `@solana/kit` 5.5.1                | cohorte fijada y separada del runtime de Subscriptions         |
+| x402                      | `@x402/*` 2.33.0                   | Candidato coordinado en cuatro superficies; Apache-2.0         |
+| Solana para x402          | `@solana/kit` 8.6.0                | cohorte fijada y separada del runtime de Subscriptions         |
 | Subscriptions             | `@solana/subscriptions` 0.5.0      | SDK oficial del programa canónico                              |
 | Solana para subscriptions | `@solana/kit` 7.1.1                | peer requerido por Subscriptions 0.5                           |
 | Wallet                    | Wallet Standard React 1.0.3        | discovery, conexión, firma de mensajes y envío                 |
@@ -31,16 +31,15 @@ menos una vez por mes o cuando una dependencia soportada anuncie fin de vida.
 | Gateway                   | Express 5.1                        | middleware HTTP portable y fácil de autohospedar               |
 | Metadata                  | PostgreSQL 17                      | constraints atómicos, idempotencia y consultas de recibos      |
 | Docs                      | Fumadocs Core 16.14.3 / MDX 15.2.3 | MIT; contenido estático, búsqueda local y paridad bilingüe     |
-| Hono                      | Hono 4.13 / `@x402/hono` 2.22      | superficie mantenida dentro de la cohorte x402; MIT/Apache-2.0 |
+| Hono                      | Hono 4.13 / `@x402/hono` 2.33      | superficie mantenida dentro de la cohorte x402; MIT/Apache-2.0 |
 | Tests                     | Vitest 3.2 / Playwright 1.54       | unidad, integración DB/MCP y navegador                         |
 
-Kit 5 y Kit 7 no se fuerzan dentro de una única instancia: viven en los paquetes
+Kit 8 y Kit 7 no se fuerzan dentro de una única instancia: viven en los paquetes
 consumidores correspondientes. Subscriptions 0.5 incorpora
 `@solana-program/token-2022@0.14`, que exige Kit 7 y `@solana/sysvars` 7; el
 cliente y paquete de subscriptions declaran ambos peers explícitamente para que
-`pnpm peers check` pueda validar cada contexto. La regla pnpm raíz permite
-únicamente que `token-2022@0.6` (cohorte x402) resuelva `@solana/sysvars` entre
-majors 5 y 7 mientras upstream alinea ese rango; no silencia ningún otro peer. Esta separación evita fingir
+`pnpm peers check` pueda validar cada contexto sin excepciones de peers en la
+raíz. Esta separación evita fingir
 compatibilidad entre el stack SPL de x402 y el SDK más nuevo de Subscriptions.
 
 Los cambios de este ciclo mantienen los mismos roles: x402 implementa el
@@ -67,7 +66,7 @@ propósito: unificarlas fingiría una compatibilidad que upstream no ofrece.
 
 ### CLI de autoservicio
 
-`@usemeterkit/cli` usa `@solana/kit` 5.5.1 con versión exacta para validar claves
+`@usemeterkit/cli` usa `@solana/kit` 8.6.0 con versión exacta para validar claves
 públicas y, en fases posteriores, construir el pago devnet sin implementar una
 variante propietaria del protocolo. Kit tiene licencia MIT, mantenimiento activo
 y ya forma parte de la cohorte verificada del SDK. `zod` valida los límites y la

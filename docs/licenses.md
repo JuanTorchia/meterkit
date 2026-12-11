@@ -6,7 +6,7 @@ updates.
 - MeterKit source is Apache-2.0.
 - Direct runtime dependencies use permissive licenses compatible with this
   distribution.
-- The coordinated x402 2.22.0 packages are Apache-2.0. Next.js 16.3.1,
+- The coordinated x402 2.33.0 packages are Apache-2.0. Next.js 16.3.1,
   React 19.2.8 and express-rate-limit 8.6.2 are MIT. The changed development
   tools `tsx` 4.23.12 and `typescript-eslint` 8.67.0 are MIT.
 - The Next.js image pipeline can include the LGPL-3.0 `libvips` binary through

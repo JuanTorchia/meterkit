@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "cohorts": [
     {
-      "id": "x402-solana-kit-5",
-      "purpose": "x402 payment and provider surfaces compatible with Solana Kit 5",
+      "id": "x402-solana-kit-8",
+      "purpose": "x402 payment and provider surfaces compatible with Solana Kit 8",
       "constraints": {
-        "@solana/kit": "5.5.1"
+        "@solana/kit": "8.6.0"
       },
       "manifests": [
         "package.json",

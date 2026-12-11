@@ -10,13 +10,13 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",
-    "@solana/kit": "5.5.1",
-    "@solana/sysvars": "5.5.1",
+    "@solana/kit": "8.6.0",
+    "@solana/sysvars": "8.6.0",
     "@usemeterkit/core": "workspace:*",
     "@usemeterkit/sdk": "workspace:*",
-    "@x402/core": "2.22.0",
-    "@x402/hono": "2.22.0",
-    "@x402/svm": "2.22.0",
+    "@x402/core": "2.33.0",
+    "@x402/hono": "2.33.0",
+    "@x402/svm": "2.33.0",
     "hono": "4.13.23"
   },
   "devDependencies": {

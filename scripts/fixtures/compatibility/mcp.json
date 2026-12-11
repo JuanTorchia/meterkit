@@ -1,6 +1,6 @@
 {
   "surface": "mcp",
   "adapter": "@x402/mcp",
-  "candidateVersion": "2.22.0",
+  "candidateVersion": "2.33.0",
   "acceptance": ["challenge", "settlement", "receipt", "replay"]
 }

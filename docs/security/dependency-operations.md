@@ -54,7 +54,7 @@ change midway through a deterministic review.
 
 - The maintainer reviews Dependabot alerts and failed dependency workflows each
   Monday; critical/high alerts interrupt the weekly cadence immediately.
-- SDK owns x402/Solana Kit 5, Subscriptions owns Kit 7, Web owns Next/React,
+- SDK owns x402/Solana Kit 8, Subscriptions owns Kit 7, Web owns Next/React,
   Gateway owns HTTP middleware, and Tooling owns build/test dependencies.
 - One candidate changes one compatibility cohort. Emergency isolation uses a
   dedicated branch and never carries feature work or unrelated lockfile drift.

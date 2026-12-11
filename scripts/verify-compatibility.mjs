@@ -60,7 +60,7 @@ for (const [examplePath, templatePath, dependencyNames] of [
 }
 
 // docs/dependencies.md fixes two Solana runtimes on purpose: the x402 surfaces
-// stay on Kit 5 because that is the verified SPL cohort behind x402 2.22,
+// stay on Kit 8 because x402 2.33 requires @solana/kit >=8,
 // and the Subscriptions surfaces run Kit 7 because @solana/subscriptions 0.5
 // requires it as a peer. Collapsing them into one version would fake a
 // compatibility that upstream does not offer, so this guard keeps each cohort
