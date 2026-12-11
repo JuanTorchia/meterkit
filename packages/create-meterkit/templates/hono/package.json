@@ -12,7 +12,7 @@
   "dependencies": {
     "@usemeterkit/database": "0.3.3",
     "@usemeterkit/sdk": "0.3.3",
-    "@x402/hono": "2.22.0",
+    "@x402/hono": "2.33.0",
     "hono": "4.13.16",
     "@hono/node-server": "2.1.6"
   },

@@ -46,7 +46,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.1",
     "@playwright/test": "^1.65.2",
-    "@solana/kit": "5.5.1",
+    "@solana/kit": "8.6.0",
     "@types/node": "^24.19.4",
     "bs58": "6.0.0",
     "eslint": "^9.39.1",
