@@ -61,7 +61,7 @@ for (const [examplePath, templatePath, dependencyNames] of [
 
 // docs/dependencies.md fixes two Solana runtimes on purpose: the x402 surfaces
 // stay on Kit 5 because that is the verified SPL cohort behind x402 2.22,
-// and the Subscriptions surfaces run Kit 6 because @solana/subscriptions 0.4
+// and the Subscriptions surfaces run Kit 7 because @solana/subscriptions 0.5
 // requires it as a peer. Collapsing them into one version would fake a
 // compatibility that upstream does not offer, so this guard keeps each cohort
 // exact rather than unifying them. It exists because that policy lived only in
@@ -138,7 +138,7 @@ for (const path of walkManifests("")) {
     !cohort.constraints?.["@solana/subscriptions"]
   )
     throw new Error(
-      `SOLANA_SUBSCRIPTIONS_COHORT: ${path} declares @solana/subscriptions outside the Kit 6 cohort`,
+      `SOLANA_SUBSCRIPTIONS_COHORT: ${path} declares @solana/subscriptions outside the Kit 7 cohort`,
     );
   solanaPins[path] = { cohort: cohort.name, kit };
 }

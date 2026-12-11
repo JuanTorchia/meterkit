@@ -28,7 +28,7 @@ Proveedor <──────────────── liquidación directa
 - `apps/gateway`: API Express 5, 402, rate limiting, índice de ventas.
 - `packages/sdk`: middleware publicable y adaptador de facilitador x402.
 - `packages/core`: tipos, validaciones, recibos y abstracción de persistencia.
-- `packages/subscriptions`: integración aislada con `@solana/subscriptions` 0.4.0.
+- `packages/subscriptions`: integración aislada con `@solana/subscriptions` 0.5.0.
 - `packages/create-meterkit`: inicializador determinista y secretless incluido
   en el allowlist de la release `0.2.0`; sigue sin presentarse como publicado
   hasta completar el alta manual y verificar el registro npm.
