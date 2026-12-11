@@ -24,8 +24,8 @@ menos una vez por mes o cuando una dependencia soportada anuncie fin de vida.
 | ------------------------- | ---------------------------------- | -------------------------------------------------------------- |
 | x402                      | `@x402/*` 2.33.0                   | Candidato coordinado en cuatro superficies; Apache-2.0         |
 | Solana para x402          | `@solana/kit` 8.6.0                | cohorte fijada y separada del runtime de Subscriptions         |
-| Subscriptions             | `@solana/subscriptions` 0.4.0      | SDK oficial del programa canónico                              |
-| Solana para subscriptions | `@solana/kit` 6.10.0               | peer requerido por Subscriptions 0.4                           |
+| Subscriptions             | `@solana/subscriptions` 0.5.0      | SDK oficial del programa canónico                              |
+| Solana para subscriptions | `@solana/kit` 7.1.1                | peer requerido por Subscriptions 0.5                           |
 | Wallet                    | Wallet Standard React 1.0.3        | discovery, conexión, firma de mensajes y envío                 |
 | Dashboard                 | Next.js 16.3.1 / React 19.2.8      | App Router, build estático y cliente Wallet Standard; MIT      |
 | Gateway                   | Express 5.1                        | middleware HTTP portable y fácil de autohospedar               |
@@ -34,13 +34,12 @@ menos una vez por mes o cuando una dependencia soportada anuncie fin de vida.
 | Hono                      | Hono 4.13 / `@x402/hono` 2.33      | superficie mantenida dentro de la cohorte x402; MIT/Apache-2.0 |
 | Tests                     | Vitest 3.2 / Playwright 1.54       | unidad, integración DB/MCP y navegador                         |
 
-Kit 8 y Kit 6 no se fuerzan dentro de una única instancia: viven en los paquetes
-consumidores correspondientes. `@solana-program/token-2022@0.9.0`, incorporado
-por Subscriptions 0.4, declara simultáneamente Kit 6 y `@solana/sysvars` 5. El
+Kit 8 y Kit 7 no se fuerzan dentro de una única instancia: viven en los paquetes
+consumidores correspondientes. Subscriptions 0.5 incorpora
+`@solana-program/token-2022@0.14`, que exige Kit 7 y `@solana/sysvars` 7; el
 cliente y paquete de subscriptions declaran ambos peers explícitamente para que
-`pnpm peers check` pueda validar cada contexto. La regla pnpm raíz permite
-únicamente el par `token-2022 > sysvars` entre majors 5 y 6 mientras upstream
-alinea ese rango; no silencia ningún otro peer. Esta separación evita fingir
+`pnpm peers check` pueda validar cada contexto sin excepciones de peers en la
+raíz. Esta separación evita fingir
 compatibilidad entre el stack SPL de x402 y el SDK más nuevo de Subscriptions.
 
 Los cambios de este ciclo mantienen los mismos roles: x402 implementa el
@@ -60,7 +59,7 @@ abrir rangos para publicaciones nuevas.
 de que alguien recuerde leerla. Recorre todos los manifests del workspace y
 falla con `SOLANA_KIT_DRIFT` si un paquete se sale de la versión fijada para su
 cohorte, `SOLANA_RANGE_NOT_PINNED` si aparece un rango flotante en `@solana/*`,
-`SOLANA_SUBSCRIPTIONS_COHORT` si Subscriptions se declara fuera de Kit 6, y
+`SOLANA_SUBSCRIPTIONS_COHORT` si Subscriptions se declara fuera de Kit 7, y
 `SOLANA_MANIFEST_UNGUARDED` si un paquete nuevo incorpora Kit sin que se le
 asigne una cohorte de forma deliberada. Las cohortes se mantienen separadas a
 propósito: unificarlas fingiría una compatibilidad que upstream no ofrece.

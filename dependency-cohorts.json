@@ -24,11 +24,11 @@
       ]
     },
     {
-      "id": "subscriptions-solana-kit-6",
-      "purpose": "Solana native subscriptions consumers requiring Kit 6",
+      "id": "subscriptions-solana-kit-7",
+      "purpose": "Solana native subscriptions consumers requiring Kit 7",
       "constraints": {
-        "@solana/kit": "6.10.0",
-        "@solana/subscriptions": "0.4.0"
+        "@solana/kit": "7.1.1",
+        "@solana/subscriptions": "0.5.0"
       },
       "manifests": [
         "packages/subscriptions/package.json",
