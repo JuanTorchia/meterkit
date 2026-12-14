@@ -11,8 +11,8 @@
     "@usemeterkit/core": "workspace:*",
     "@solana/kit": "8.6.0",
     "@solana/sysvars": "8.6.0",
-    "@x402/fetch": "2.33.0",
-    "@x402/svm": "2.33.0"
+    "@x402/fetch": "2.34.0",
+    "@x402/svm": "2.34.0"
   },
   "devDependencies": {
     "tsx": "^4.23.15"
