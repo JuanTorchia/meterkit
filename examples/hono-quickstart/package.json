@@ -14,10 +14,10 @@
     "@solana/sysvars": "8.6.0",
     "@usemeterkit/core": "workspace:*",
     "@usemeterkit/sdk": "workspace:*",
-    "@x402/core": "2.33.0",
-    "@x402/hono": "2.33.0",
-    "@x402/svm": "2.33.0",
-    "hono": "4.13.23"
+    "@x402/core": "2.34.0",
+    "@x402/hono": "2.34.0",
+    "@x402/svm": "2.34.0",
+    "hono": "4.13.24"
   },
   "devDependencies": {
     "typescript": "^5.9.2",

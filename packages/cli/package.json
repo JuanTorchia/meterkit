@@ -39,8 +39,8 @@
   "dependencies": {
     "@solana/kit": "8.6.0",
     "@usemeterkit/core": "workspace:*",
-    "@x402/fetch": "2.33.0",
-    "@x402/svm": "2.33.0",
+    "@x402/fetch": "2.34.0",
+    "@x402/svm": "2.34.0",
     "zod": "^4.6.7"
   },
   "scripts": {
