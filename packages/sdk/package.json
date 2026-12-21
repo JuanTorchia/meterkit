@@ -50,9 +50,9 @@
     "@usemeterkit/core": "workspace:*",
     "@solana/kit": "8.6.0",
     "@solana/sysvars": "8.6.0",
-    "@x402/core": "2.33.0",
-    "@x402/express": "2.33.0",
-    "@x402/svm": "2.33.0",
+    "@x402/core": "2.34.0",
+    "@x402/express": "2.34.0",
+    "@x402/svm": "2.34.0",
     "express": "^5.3.0",
     "zod": "^4.6.7"
   },
