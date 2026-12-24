@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-24
+
+- Patch Hono to 4.13.27 and force Vite 7.3.8 across the workspace to resolve
+  GHSA-fchq-xxfc-3c5m and the critical GHSA-p4f5-76q4-ffq7 advisory.
+- Refresh supported development and production dependencies while preserving
+  the validated `@x402/*` 2.33 cohort across packages and generated templates.
+- Update setup-node, pnpm setup and every CodeQL step together so CI uses
+  consistent action versions.
+
 ## [0.3.3] - 2026-12-05
 
 - Restore one aligned release candidate for all five public packages after

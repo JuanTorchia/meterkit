@@ -9,7 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.11",
+    "@hono/node-server": "2.1.13",
     "@solana/kit": "8.6.0",
     "@solana/sysvars": "8.6.0",
     "@usemeterkit/core": "workspace:*",
@@ -17,7 +17,7 @@
     "@x402/core": "2.33.0",
     "@x402/hono": "2.33.0",
     "@x402/svm": "2.33.0",
-    "hono": "4.13.23"
+    "hono": "4.13.27"
   },
   "devDependencies": {
     "typescript": "^5.9.2",

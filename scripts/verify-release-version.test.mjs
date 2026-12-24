@@ -22,7 +22,7 @@ test("public release allowlist is deliberately small and version aligned", async
     "packages/cli/package.json",
     "packages/create-meterkit/package.json",
   ]);
-  const result = await verifyReleaseVersion("v0.3.3", root);
+  const result = await verifyReleaseVersion("v0.3.4", root);
   assert.deepEqual(
     result.packages.map(({ name }) => name),
     [
@@ -119,7 +119,7 @@ test("release manifests bind the allowlist to the exact source commit", async ()
   ];
   assert.equal(
     await verifyReleaseManifest(
-      { tag: "v0.3.3", version: "0.3.3", sourceCommit, packages },
+      { tag: "v0.3.4", version: "0.3.4", sourceCommit, packages },
       root,
     ),
     true,
@@ -127,8 +127,8 @@ test("release manifests bind the allowlist to the exact source commit", async ()
   await assert.rejects(
     verifyReleaseManifest(
       {
-        tag: "v0.3.3",
-        version: "0.3.3",
+        tag: "v0.3.4",
+        version: "0.3.4",
         sourceCommit: "0".repeat(40),
         packages,
       },
